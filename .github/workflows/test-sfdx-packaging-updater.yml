@@ -1,0 +1,61 @@
+# Tests the sfdx-packaging-updater action.
+#
+# 1. tests/sfdx-packaging-updater/index.test.js tests the script.
+# 2. The workflow then runs the action itself, to test action.yml on a runner.
+#
+# Callers use the action at @main, so a bad change breaks them at once.
+# Run these tests on each pull request before the merge.
+
+name: Test packaging updater action
+
+on:
+  pull_request:
+    paths:
+      - actions/sfdx-packaging-updater/**
+      - tests/sfdx-packaging-updater/**
+      - .github/workflows/test-sfdx-packaging-updater.yml
+  push:
+    branches: [main]
+    paths:
+      - actions/sfdx-packaging-updater/**
+      - tests/sfdx-packaging-updater/**
+      - .github/workflows/test-sfdx-packaging-updater.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Script tests and action run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run the script tests
+        run: node --test tests/sfdx-packaging-updater/index.test.js
+
+      # The action reads files from the workspace root. These changes stay on the runner.
+      - name: Make a sample project
+        run: |
+          echo '{"packageDirectories":[{"package":"App"}],"packageAliases":{"App@1.0.0-1":"04tOLD","App@1.1.0-1":"04tNEW"}}' > sfdx-project.json
+          echo 'Install 04tOLD' > README.md
+
+      - name: Run the action
+        id: updater
+        uses: ./actions/sfdx-packaging-updater
+
+      - name: Check the results
+        env:
+          IS_SUCCESS: ${{ steps.updater.outputs.isSuccess }}
+        run: |
+          test "$IS_SUCCESS" = 'true'
+          test "$(jq -c '.packageAliases' sfdx-project.json)" = '{"App@1.1.0-1":"04tNEW"}'
+          test "$(cat README.md)" = 'Install 04tNEW'

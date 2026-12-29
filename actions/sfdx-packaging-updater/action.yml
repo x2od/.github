@@ -1,0 +1,11 @@
+name: Remove package versions and update README
+description: Removes old package versions from sfdx-project.json and updates their IDs in README.md.
+author: X-Squared On Demand (from Salesforce Developer Relations)
+
+outputs:
+  isSuccess:
+    description: '"true" if the action completed. It does not say that a file changed.'
+
+runs:
+  using: node24
+  main: index.js
