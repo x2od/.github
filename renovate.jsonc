@@ -21,6 +21,7 @@
   "semanticCommits": "enabled",
   "semanticCommitScope": "{{depName}}",
   "commitMessageExtra": "from {{currentVersion}} to {{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if isMajor}}{{newVersion}}{{else}}{{#if isSingleVersion}}{{newVersion}}{{else}}{{#if newValue}}{{{newVersion}}}{{else}}{{{newDigestShort}}}{{/if}}{{/if}}{{/if}}{{/if}}",
+  //  "commitMessageExtra": "from {{{replace '^[~^=v]+' '' currentValue}}} to {{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if isMajor}}{{newVersion}}{{else}}{{#if isSingleVersion}}{{newVersion}}{{else}}{{#if newValue}}{{{newVersion}}}{{else}}{{{newDigestShort}}}{{/if}}{{/if}}{{/if}}{{/if}}",
   "dependencyDashboard": {
     "enabled": true,
     "autoclose": true
@@ -58,6 +59,12 @@
       "semanticCommitType": "deps",
       "matchManagers": ["npm"],
       "matchDepTypes": ["dependencies"]
+    },
+    {
+      "description": "npm peer dependencies: take the \"from\" version from currentVersion, because a peer range such as \"^1 || ^2\" does not read well in a title",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["peerDependencies"],
+      "commitMessageExtra": "from {{currentVersion}} to {{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if isMajor}}{{newVersion}}{{else}}{{#if isSingleVersion}}{{newVersion}}{{else}}{{#if newValue}}{{{newVersion}}}{{else}}{{{newDigestShort}}}{{/if}}{{/if}}{{/if}}{{/if}}"
     },
     {
       "description": "renovate updates require approval",
