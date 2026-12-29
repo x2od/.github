@@ -26,11 +26,6 @@ updates:
     schedule:
       interval: "daily"
     open-pull-requests-limit: 0 # security updates only
-    ignore:
-      # This repository only: no Dependabot patch updates for the renovate package.
-      - dependency-name: "renovate"
-        update-types:
-          - "version-update:semver-patch"
 
   - package-ecosystem: "github-actions"
     directory: "/" # Dependabot reads the workflows in .github/workflows

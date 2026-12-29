@@ -9,7 +9,7 @@
     "prettier": "prettier --write \"**/*.{cls,cmp,component,css,html,js,json,json5,jsonc,md,page,trigger,xml,yaml,yml}\"",
     "prettier:verify": "prettier --list-different \"**/*.{cls,cmp,component,css,html,js,json,json5,jsonc,md,page,trigger,xml,yaml,yml}\"",
     "prune": "git branch | grep -v \"main\" | xargs git branch -D",
-    "renovate:validate": "npm install -D renovate && npx renovate-config-validator && npm uninstall renovate"
+    "renovate:validate": "npx --yes --package=renovate@latest -- renovate-config-validator"
   },
   "devDependencies": {
     "@x2od/prettier-config": "^0.9.1",
@@ -17,15 +17,12 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "prettier": "^3.10.1",
-    "release-please": "^17.13.1",
-    "renovate": "^45.49.12"
+    "release-please": "^17.13.1"
   },
-  "allowScripts": {
-    "protobufjs@8.8.0": true,
-    "protobufjs@7.6.6": true,
-    "core-js-pure@3.49.0": true,
-    "dtrace-provider@0.8.8": true,
-    "re2@1.27.0": true
+  "overrides": {
+    "htmlparser2@7": {
+      "domutils": "^4.1.0"
+    }
   },
   "lint-staged": {
     "*.md": [
