@@ -14,6 +14,9 @@ This repository holds the configuration that other x2od and dschach repositories
   - [Repository settings](#repository-settings)
   - [Different rules for each dependency type](#different-rules-for-each-dependency-type)
   - [Tests](#tests)
+- [SFDX packaging updater action](#sfdx-packaging-updater-action)
+  - [How to call the action](#how-to-call-the-action)
+  - [Limits](#limits)
 - [Renovate shared configuration](#renovate-shared-configuration)
 - [Workflow templates](#workflow-templates)
 - [Community health files and organization profile](#community-health-files-and-organization-profile)
@@ -27,6 +30,7 @@ This repository holds the configuration that other x2od and dschach repositories
 | Item                                                                                           | How another repository uses it                                                                 | Who can use it                                                       |
 | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | [Dependabot reusable workflow](#dependabot-reusable-workflow)                                  | A short workflow file with `uses: x2od/.github/.github/workflows/dependabot-reusable.yml@main` | Any repository                                                       |
+| [SFDX packaging updater action](#sfdx-packaging-updater-action)                                | A step with `uses: x2od/.github/actions/sfdx-packaging-updater@main`                           | Any repository                                                       |
 | [Renovate shared configuration](#renovate-shared-configuration)                                | `"extends": ["github>x2od/.github:renovate.jsonc"]` in its Renovate file                       | Any repository that runs Renovate                                    |
 | [Workflow templates](#workflow-templates)                                                      | **Actions > New workflow**, in the section for the x2od organization                           | Repositories in the x2od organization only                           |
 | [Community health files and issue templates](#community-health-files-and-organization-profile) | Nothing. GitHub uses them automatically.                                                       | Repositories in the x2od organization that have no file of their own |
@@ -229,6 +233,55 @@ actionlint
 ```
 
 The script takes the workflow path as an optional argument. The default is `.github/workflows/dependabot-reusable.yml`.
+
+## SFDX packaging updater action
+
+The [`sfdx-packaging-updater`](actions/sfdx-packaging-updater) action cleans up a Salesforce package project after you make a new package version. It reads `sfdx-project.json` and `README.md` in the root of the workspace. For each package, it does these tasks:
+
+1. It keeps the last version alias in `packageAliases` and removes the older version aliases.
+2. In `README.md`, it replaces each removed package version ID (`04t...`) with the ID of the version that it keeps.
+
+It changes the files on the runner only. The calling workflow must commit them.
+
+### How to call the action
+
+```yaml
+jobs:
+  update-package-references:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the commit
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: x2od/.github/actions/sfdx-packaging-updater@main
+
+      - name: Commit the changes
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'chore(sfdx-project): keep only the latest package versions'
+          git push
+```
+
+If the same job makes the package version, put the action after that step.
+
+### Limits
+
+- The "last" version is the last one in the file, not the highest version number. The Salesforce CLI adds each new version at the end. Do not sort `packageAliases` by hand.
+- A beta version or a branch version also counts. If it is last, the action removes the released versions before it.
+- The action replaces IDs in `README.md` only. It does not change other documents.
+
+The output `isSuccess` is `true` when the action completes. The action fails if a file is missing or if `sfdx-project.json` is not valid JSON.
+
+The code comes from [`trailheadapps/github-action-sfdx-packaging-updater`](https://github.com/trailheadapps/github-action-sfdx-packaging-updater), which is archived. Its license is [CC0 1.0](actions/sfdx-packaging-updater/LICENSE.md). This copy runs on Node 24 and has no dependencies. It also replaces all matches in `README.md`, and it writes a file only when the file changes.
+
+To run the tests locally:
+
+```bash
+node --test tests/sfdx-packaging-updater/index.test.js
+```
 
 ## Renovate shared configuration
 
