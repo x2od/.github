@@ -4,7 +4,7 @@
   "lockFileMaintenance": {
     "enabled": false,
     "recreateWhen": "always",
-    "rebaseStalePrs": true,
+    "rebaseWhen": "behind-base-branch",
     "branchTopic": "lock-file-maintenance",
     "semanticCommitType": "chore",
     "schedule": ["before 4am on monday"],
