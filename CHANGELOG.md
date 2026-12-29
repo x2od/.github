@@ -1,5 +1,77 @@
 # Changelog
 
+## [0.1.2](https://github.com/x2od/.github/compare/v0.1.1...v0.1.2) (2026-12-29)
+
+
+### ✨ Features
+
+* **dependabot-reusable:** add per-type approve and merge inputs ([#167](https://github.com/x2od/.github/issues/167)) ([600b66f](https://github.com/x2od/.github/commit/600b66f020656b9a45800284dfc89c40699e7062))
+* **sfdx-packaging-updater:** add action that removes old package versions ([#186](https://github.com/x2od/.github/issues/186)) ([14ab235](https://github.com/x2od/.github/commit/14ab23555ba79d5cc18a1eebc2d2e0213b416cf5))
+
+
+### 🔧 Miscellaneous Chores
+
+* **build:** install doctoc as a dev dependency ([c9c3d41](https://github.com/x2od/.github/commit/c9c3d41cb5323ef177eca8f6921ab4782da45c81))
+* **config:** migrate Renovate config ([#177](https://github.com/x2od/.github/issues/177)) ([9b8579f](https://github.com/x2od/.github/commit/9b8579fcd7ab393cfbf6daeffe1194c3fe875963))
+* **format:** remove all trailing commas from Renovate config ([00299c3](https://github.com/x2od/.github/commit/00299c36393edfabe1b3a95b5ec559eaf6e6d678))
+* **prettier:** remove JSON and JSON5 formatting overrides ([67ccaa6](https://github.com/x2od/.github/commit/67ccaa67889a772b7e3f3d11a47b914b882e52bc))
+* **renovate:** replace rebaseStalePrs with rebaseWhen in the config ([8be1ff1](https://github.com/x2od/.github/commit/8be1ff1e4b51835f8eb3e3f46901267801d9cc87))
+* **renovate:** test a new "from" version format in update titles ([4953ecc](https://github.com/x2od/.github/commit/4953ecc0c8949bfdf522e3832986ebddbada2a43))
+
+
+### 📝 Documentation
+
+* **readme:** fix errors and remove stale sections ([#173](https://github.com/x2od/.github/issues/173)) ([c9c3d41](https://github.com/x2od/.github/commit/c9c3d41cb5323ef177eca8f6921ab4782da45c81))
+
+
+### 🐛 Bug Fixes
+
+* **dependabot-reusable:** use build for indirect packages of devDependencies ([#166](https://github.com/x2od/.github/issues/166)) ([3ccde8f](https://github.com/x2od/.github/commit/3ccde8fec1080cc26f9e02a880288470716cc7d9))
+
+
+### ⚡ Performance Improvements
+
+* **dependabot:** combine three update jobs to one ([422a736](https://github.com/x2od/.github/commit/422a7361b5d46fbd19534c78e37ee6705ae31503))
+
+
+### 🎨 Styles
+
+* **repo:** format all files with prettier ([10087dc](https://github.com/x2od/.github/commit/10087dc17e8f277160b99530a5c08de4d991dcab))
+
+
+### 👷 Continuous Integration
+
+* **dependabot:** use 1 job in the Dependabot workflow template ([#168](https://github.com/x2od/.github/issues/168)) ([9ca0d9c](https://github.com/x2od/.github/commit/9ca0d9cf54e25d4606d28afc73425b44f5490dcb))
+* **dependabot:** use the shared header comment in dependabot.yml ([3ccde8f](https://github.com/x2od/.github/commit/3ccde8fec1080cc26f9e02a880288470716cc7d9))
+* document pull_request_target policy, rename Dependabot workflow ([#169](https://github.com/x2od/.github/issues/169)) ([0a4968f](https://github.com/x2od/.github/commit/0a4968f0ac1e28435baf08c0540c1b49e5402516))
+
+
+### 📦 Build System
+
+* **@x2od/prettier-config:** update devDependency @x2od/prettier-config from 0.5.0 to 0.6.0 ([#164](https://github.com/x2od/.github/issues/164)) ([e9dd8fd](https://github.com/x2od/.github/commit/e9dd8fd1f973a3d78a514815e9d5c16b7320d90e))
+* **@x2od/prettier-config:** update devDependency @x2od/prettier-config from 0.6.0 to 0.7.0 ([#170](https://github.com/x2od/.github/issues/170)) ([6ae6a24](https://github.com/x2od/.github/commit/6ae6a2448f83bd72291c5c25b0a7acfef85da4ea))
+* **@x2od/prettier-config:** update devDependency @x2od/prettier-config from 0.7.0 to 0.9.1 ([#185](https://github.com/x2od/.github/issues/185)) ([902f3dc](https://github.com/x2od/.github/commit/902f3dc908597e795c52e6b39a1e4a8f2490f39e))
+* **axios:** bump axios from 1.20.0 to 1.23.0 ([#183](https://github.com/x2od/.github/issues/183)) ([d7fe3a3](https://github.com/x2od/.github/commit/d7fe3a3bee70d30b52f364767de2b2be655ad637))
+* **cross-spawn:** bump cross-spawn from 7.0.6 to 7.1.2 ([#180](https://github.com/x2od/.github/issues/180)) ([2b169a1](https://github.com/x2od/.github/commit/2b169a135cda29402e76bcd52db0e0dbad26140b))
+* **css-what, release-please, renovate:** bump css-what, release-please and renovate ([#184](https://github.com/x2od/.github/issues/184)) ([595aef4](https://github.com/x2od/.github/commit/595aef409d1b0d2f381d5d3beb99a23aad453cef))
+* **dependabot:** rename dependabot update workflow ([8f6e484](https://github.com/x2od/.github/commit/8f6e484ce77de47ab7c21c237863fab23677981a))
+* **domutils:** update overrides domutils from 4.1.0 to 4.1.2 ([#188](https://github.com/x2od/.github/issues/188)) ([bea289f](https://github.com/x2od/.github/commit/bea289fdd770c435527d36b40cfeb79cbe7035c7))
+* **domutils:** use a patched version under the doctoc HTML parser ([8be1ff1](https://github.com/x2od/.github/commit/8be1ff1e4b51835f8eb3e3f46901267801d9cc87))
+* **follow-redirects:** bump follow-redirects from 1.16.0 to 1.16.1 ([#165](https://github.com/x2od/.github/issues/165)) ([ac34f6c](https://github.com/x2od/.github/commit/ac34f6c1ba6c0d4ac9f9f2989f3b64d5997a5680))
+* **follow-redirects:** bump follow-redirects from 1.16.1 to 1.16.2 ([#174](https://github.com/x2od/.github/issues/174)) ([fb3925e](https://github.com/x2od/.github/commit/fb3925e802a030703285a34a623bd505f4998cd9))
+* **http-cache-semantics:** bump http-cache-semantics from 4.2.0 to 4.3.0 ([#182](https://github.com/x2od/.github/issues/182)) ([b91ba28](https://github.com/x2od/.github/commit/b91ba28cc1b05dfa2e8662dc2e77a8f3b7db10f8))
+* **lint-staged:** update devDependency lint-staged from 17.6.0 to 17.7.1 ([#176](https://github.com/x2od/.github/issues/176)) ([89b17e9](https://github.com/x2od/.github/commit/89b17e951001e686eaaebc379598d44d2814721e))
+* **minimatch, joi, semver:** update to versions without advisories ([8be1ff1](https://github.com/x2od/.github/commit/8be1ff1e4b51835f8eb3e3f46901267801d9cc87))
+* **npm:** fix all 23 Dependabot alerts in development dependencies ([#187](https://github.com/x2od/.github/issues/187)) ([8be1ff1](https://github.com/x2od/.github/commit/8be1ff1e4b51835f8eb3e3f46901267801d9cc87))
+* **npm:** update indirect and development packages in the lockfile ([#189](https://github.com/x2od/.github/issues/189)) ([4953ecc](https://github.com/x2od/.github/commit/4953ecc0c8949bfdf522e3832986ebddbada2a43))
+* **prettier:** update devDependency prettier from 3.10.1 to 3.10.3 ([#178](https://github.com/x2od/.github/issues/178)) ([d8fed8a](https://github.com/x2od/.github/commit/d8fed8a491ae49288780757bdaa74828049cd7d0))
+* **prettier:** update devDependency prettier from 3.9.10 to 3.10.1 ([#175](https://github.com/x2od/.github/issues/175)) ([3596efa](https://github.com/x2od/.github/commit/3596efaf562028164f9ad14e6590c21c80d795f9))
+* **qs:** bump qs from 6.16.0 to 6.17.1 ([#172](https://github.com/x2od/.github/issues/172)) ([38820ac](https://github.com/x2od/.github/commit/38820acf7c6d7b4e02e242e833c99b2847f2808e))
+* **renovate:** remove the local package and validate with npx ([8be1ff1](https://github.com/x2od/.github/commit/8be1ff1e4b51835f8eb3e3f46901267801d9cc87))
+* **renovate:** set the timezone to Australia/Sydney ([0c1d282](https://github.com/x2od/.github/commit/0c1d282299a9702cbc86bd4d8a410d2fcb90c8ba))
+* **tar, renovate:** bump tar and renovate ([#181](https://github.com/x2od/.github/issues/181)) ([9b3c979](https://github.com/x2od/.github/commit/9b3c9797ebd611916b5aa717523063ef6d7dd9ef))
+* **undici:** bump undici from 8.11.2 to 8.12.3 ([#171](https://github.com/x2od/.github/issues/171)) ([c5a1e6e](https://github.com/x2od/.github/commit/c5a1e6eef68967f8411d426c3119f7bb39c52765))
+
 ## [0.1.1](https://github.com/x2od/.github/compare/v0.1.0...v0.1.1) (2026-10-20)
 
 
