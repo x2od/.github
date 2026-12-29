@@ -21,7 +21,7 @@
   },
   "overrides": {
     "htmlparser2@7": {
-      "domutils": "^4.1.0"
+      "domutils": "^4.1.2"
     }
   },
   "lint-staged": {
